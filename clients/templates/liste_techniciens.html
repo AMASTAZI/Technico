@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Techniciens | Worked</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/liste_techniciens.css' %}">
+</head>
+<body>
+    {% include 'home.html' %}
+    <main class="main-content">
+        <section id="techniciens">
+            <h1>Liste des Techniciens</h1>
+            <div class="techniciens-grid">
+                {% for technicien in techniciens %}
+                    <div class="technicien-card">
+                        <img src="{{ technicien.image.url|default:'/static/images/default-profile.png' }}" alt="{{ technicien.prenom }} {{ technicien.nom }}">
+                        <h3>{{ technicien.prenom }} {{ technicien.nom }}</h3>
+                        <p><strong>Spécialité:</strong> {{ technicien.specialite.nom }}</p>
+                        <p><strong>Ville:</strong> {{ technicien.ville }}</p>
+                        <p><strong>Expérience:</strong> {{ technicien.experience }}</p>
+                        <a href="{% url 'demande_intervention' technicien.id %}" class="btn">Demander une intervention</a>
+                    </div>
+                {% empty %}
+                    <p>Aucun technicien disponible.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+    <script src="{% static 'js/liste_techniciens.js' %}"></script>
+</body>
+</html>

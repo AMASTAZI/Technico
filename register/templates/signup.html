@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Technicien | Technico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/inscription_technicien.css' %}">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .form-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #48bb78;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <main class="min-h-screen flex items-center justify-center p-4 py-8">
+        <div class="tech-card w-full max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-4">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tools text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Inscription Technicien</h1>
+                <p class="text-gray-600">Rejoignez notre plateforme de techniciens experts</p>
+            </div>
+
+            {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                <div class="bg-{{ message.tags }}-100 border border-{{ message.tags }}-400 text-{{ message.tags }}-700 px-4 py-3 rounded-lg">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form id="signup-form" action="{% url 'inscription/technicien' %}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+                
+                <div class="form-grid">
+                    <!-- Section Informations Personnelles -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-user-circle"></i>
+                            Informations Personnelles
+                        </div>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <label for="nom" class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-user"></i></span>
+                                    <input type="text" id="nom" name="nom" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="prenom" class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-user"></i></span>
+                                    <input type="text" id="prenom" name="prenom" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" id="email" name="email" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="tel" class="block text-sm font-medium text-gray-700 mb-2">Téléphone *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-phone"></i></span>
+                                    <input type="tel" id="tel" name="tel" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Localisation -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Localisation
+                        </div>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <label for="ville" class="block text-sm font-medium text-gray-700 mb-2">Ville *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-city"></i></span>
+                                    <input type="text" id="ville" name="ville" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sexe *</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:border-green-500 transition-colors">
+                                        <input type="radio" name="sexe" value="Masculin" required 
+                                               class="radio-tech mr-3">
+                                        <span class="text-gray-700">Masculin</span>
+                                    </label>
+                                    <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:border-green-500 transition-colors">
+                                        <input type="radio" name="sexe" value="Féminin" required 
+                                               class="radio-tech mr-3">
+                                        <span class="text-gray-700">Féminin</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="image" class="block text-sm font-medium text-gray-700 mb-2">Photo de profil</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 mb-2"></i>
+                                    <p class="text-sm text-gray-600">Glissez-déposez ou cliquez pour uploader</p>
+                                    <input type="file" id="image" name="image" accept="image/*" 
+                                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                </div>
+                                <img id="preview-image" class="preview-image mx-auto mt-3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Compétences -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-briefcase"></i>
+                            Compétences
+                        </div>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <label for="experience" class="block text-sm font-medium text-gray-700 mb-2">Expérience *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-chart-line"></i></span>
+                                    <input type="text" id="experience" name="experience" required 
+                                           class="input-tech w-full pl-10 pr-3 py-3" 
+                                           placeholder="Ex: 5 ans en réparation">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="specialite" class="block text-sm font-medium text-gray-700 mb-2">Spécialité *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-tools"></i></span>
+                                    <select id="specialite" name="specialite" required 
+                                            class="input-tech w-full pl-10 pr-3 py-3">
+                                        <option value="">-- Choisir une spécialité --</option>
+                                        {% for spec in specialites %}
+                                            <option value="{{ spec.id }}">{{ spec.nom }}</option>
+                                        {% endfor %}
+                                        <option value="Autre">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="relative hidden" id="nouvelle_specialite_group">
+                                <label for="nouvelle_specialite" class="block text-sm font-medium text-gray-700 mb-2">Nouvelle spécialité *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-plus-circle"></i></span>
+                                    <input type="text" id="nouvelle_specialite" name="nouvelle_specialite" 
+                                           class="input-tech w-full pl-10 pr-3 py-3" 
+                                           placeholder="Entrez votre spécialité">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Sécurité -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-lock"></i>
+                            Sécurité
+                        </div>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Mot de passe *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-lock"></i></span>
+                                    <input type="password" id="password" name="password" required minlength="8" 
+                                           class="input-tech w-full pl-10 pr-3 py-3" 
+                                           placeholder="Minimum 8 caractères">
+                                </div>
+                                <div class="progress-bar mt-2">
+                                    <div class="progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-2">Confirmation *</label>
+                                <div class="flex items-center">
+                                    <span class="absolute left-3 text-gray-500"><i class="fas fa-lock"></i></span>
+                                    <input type="password" id="confirm_password" name="confirm_password" required minlength="8" 
+                                           class="input-tech w-full pl-10 pr-3 py-3" 
+                                           placeholder="Confirmez votre mot de passe">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bouton de soumission -->
+                <div class="text-center pt-6">
+                    <button type="submit" id="submit-btn" 
+                            class="btn-tech w-full max-w-md mx-auto text-lg py-4" style="background: linear-gradient(90deg, #38b2ac, #48bb78); font-weight: 600 bold;font-size: 1.1rem; font-weight: 600; color: #fff; border: none; cursor: pointer;">
+                        <span id="btn-text">Inscription</span>
+                        <span id="btn-loading" class="hidden">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>Création en cours...
+                        </span>
+                    </button>
+                    
+                    <p class="text-gray-600 mt-4">
+                        Déjà technicien ? 
+                        <a href="{% url 'login' %}" class="text-green-600 hover:text-green-700 font-medium">
+                            Connectez-vous ici
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Modal de succès -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="modal-tech bg-white rounded-xl p-8 text-center max-w-md w-full mx-4">
+            <div class="success-check mb-4">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Inscription réussie !</h2>
+            <p class="text-gray-600 mb-6">Votre compte technicien a été créé avec succès.</p>
+            <button id="modal-close" class="btn-tech px-8">
+                Commencer maintenant
+            </button>
+        </div>
+    </div>
+
+    <script src="{% static 'js/inscription_technicien.js' %}"></script>
+</body>
+</html>

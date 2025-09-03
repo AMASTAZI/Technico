@@ -1,0 +1,51 @@
+{% extends "dash.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-2xl font-semibold mb-4">Gestion du Catalogue</h3>
+    <form method="POST" enctype="multipart/form-data" class="mb-8 space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium">Libellé</label>
+            <input type="text" name="libelle" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Image</label>
+            <input type="file" name="image" class="w-full p-2 border rounded">
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Ajouter</button>
+    </form>
+    <table class="w-full table-auto">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-2">Libellé</th>
+                <th class="p-2">Image</th>
+                <th class="p-2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for catalogue in catalogues %}
+            <tr class="border-b">
+                <td class="p-2">{{ catalogue.libelle }}</td>
+                <td class="p-2">
+                    {% if catalogue.image %}
+                    <img src="{{ catalogue.image.url }}" alt="{{ catalogue.libelle }}" class="h-16">
+                    {% else %}
+                    Aucune image
+                    {% endif %}
+                </td>
+                <td class="p-2">
+                    <a href="{% url 'edit_catalogue' catalogue.id %}" class="text-blue-600 hover:underline">Modifier</a> |
+                    <a href="{% url 'delete_catalogue' catalogue.id %}" class="text-red-600 hover:underline">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="p-2 text-center">Aucun service dans le catalogue</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

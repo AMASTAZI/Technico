@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Demandes | Worked</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/historique_demandes.css' %}">
+</head>
+<body>
+    {% include 'home.html' %}
+    <main class="main-content">
+        <section id="historique-demandes">
+            <h1>Historique des Demandes</h1>
+            <div class="demandes-grid">
+                <input type="text" id="filter-input" placeholder="Filtrer les demandes...">
+                <button id="filter-button">Filtrer</button>
+                {% for intervention in client.interventions.all %}
+                    <div class="demande-card">
+                        <h2>{{ intervention.description|truncatewords:10 }}</h2>
+                        <p><strong>Technicien:</strong> {{ intervention.technicien.prenom }} {{ intervention.technicien.nom }}</p>
+                        <p><strong>Date:</strong> {{ intervention.date|date:"d/m/Y H:i" }}</p>
+                        <p><strong>Statut:</strong> {{ intervention.statut }}</p>
+                        <a href="{% url 'details_intervention' intervention.id %}" class="btn-details">Voir détails</a>
+                    </div>
+                {% empty %}
+                    <p>Aucune demande trouvée.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+    <script src="{% static 'js/historique_demandes.js' %}"></script>
+</body>
+</html>

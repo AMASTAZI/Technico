@@ -1,0 +1,36 @@
+{% extends "dash.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-2xl font-semibold mb-4">Mon Compte</h3>
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium">Nom</label>
+            <input type="text" name="nom" value="{{ user.nom }}" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Prénom</label>
+            <input type="text" name="prenom" value="{{ user.prenom }}" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Téléphone</label>
+            <input type="number" name="tel" value="{{ user.tel }}" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Ville</label>
+            <input type="text" name="ville" value="{{ user.ville }}" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Mot de passe</label>
+            <input type="password" name="password" class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block text-sm font-medium">Photo de profil</label>
+            <input type="file" name="image" class="w-full p-2 border rounded">
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Mettre à jour</button>
+    </form>
+</div>
+{% endblock %}

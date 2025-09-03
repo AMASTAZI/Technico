@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Technicien - Technico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-blue-800 text-white p-6">
+            <h1 class="text-2xl font-bold mb-8">Technico</h1>
+            <nav>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="{% url 'dash' %}" class="block p-2 hover:bg-blue-700 rounded {% if request.path == '/technician/dashboard/' %}bg-blue-700{% endif %}">Demandes</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'technician_notifications' %}" class="block p-2 hover:bg-blue-700 rounded {% if request.path == '/technician/notifications/' %}bg-blue-700{% endif %}">Notifications</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'technician_payments' %}" class="block p-2 hover:bg-blue-700 rounded {% if request.path == '/technician/payments/' %}bg-blue-700{% endif %}">Paiements</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'technician_account' %}" class="block p-2 hover:bg-blue-700 rounded {% if request.path == '/technician/account/' %}bg-blue-700{% endif %}">Mon Compte</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'technician_catalogue' %}" class="block p-2 hover:bg-blue-700 rounded {% if request.path == '/technician/catalogue/' %}bg-blue-700{% endif %}">Catalogue</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'logout' %}" class="block p-2 hover:bg-blue-700 rounded">Déconnexion</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-8">
+            <header class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-semibold">Espace Technicien</h2>
+                <div class="text-lg">Bienvenue, {{ user.get_full_name }} <a href="{% url 'logout' %}" class="block p-2 hover:bg-blue-700 rounded">Déconnexion</a></div>
+            </header>
+            <main id="main-content">
+                {% block content %}
+                {% endblock %}
+            </main>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Sélectionne tous les liens du menu
+                const menuLinks = document.querySelectorAll('.w-64 nav a');
+                const mainContent = document.getElementById('main-content');
+
+                menuLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        // Si c'est le lien de déconnexion
+                        if (this.getAttribute('href') === '{% url 'logout' %}') {
+                            e.preventDefault();
+                            fetch(this.href, {
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                }
+                            })
+                            .then(() => {
+                                window.location.href = '{% url 'login' %}';
+                            });
+                        }
+                    });
+                });
+            });
+            </script>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sélectionne tous les liens du menu
+            const menuLinks = document.querySelectorAll('.sidebar a, .w-64 nav a');
+            const mainContent = document.getElementById('main-content');
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Empêche le rechargement de la page
+                    e.preventDefault();
+                    const url = this.href;
+
+                    // Charge le contenu de la page cible
+                    fetch(url, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(response => response.text())
+                    .then(html => {
+                        // Extraire le bloc <main> du HTML reçu
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const newContent = doc.getElementById('main-content');
+                        if (newContent) {
+                            mainContent.innerHTML = newContent.innerHTML;
+                            window.history.pushState({}, '', url);
+                        }
+                    });
+                });
+            });
+
+            // Gère le bouton retour du navigateur
+            window.addEventListener('popstate', function() {
+                fetch(window.location.href, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const newContent = doc.getElementById('main-content');
+                    if (newContent) {
+                        mainContent.innerHTML = newContent.innerHTML;
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

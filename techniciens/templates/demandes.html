@@ -1,0 +1,41 @@
+{% extends "dash.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-2xl font-semibold mb-4">Gestion des Demandes d'Intervention</h3>
+    <table class="w-full table-auto">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-2">Client</th>
+                <th class="p-2">Service</th>
+                <th class="p-2">Date</th>
+                <th class="p-2">Statut</th>
+                <th class="p-2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for intervention in interventions %}
+            <tr class="border-b">
+                <td class="p-2">{{ intervention.client.get_full_name }}</td>
+                <td class="p-2">{{ intervention.service.nom|default:"Non spécifié" }}</td>
+                <td class="p-2">{{ intervention.date|date:"d/m/Y H:i" }}</td>
+                <td class="p-2">{{ intervention.statut }}</td>
+                <td class="p-2">
+                    {% if intervention.statut == 'En attente' %}
+                    <a href="{% url 'accept_intervention' intervention.id %}" class="text-green-600 hover:underline">Accepter</a> |
+                    <a href="{% url 'refuse_intervention' intervention.id %}" class="text-red-600 hover:underline">Refuser</a>
+                    {% elif intervention.statut == 'En cours' %}
+                    <a href="{% url 'cancel_intervention' intervention.id %}" class="text-red-600 hover:underline">Annuler</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="p-2 text-center">Aucune demande d'intervention</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

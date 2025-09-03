@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande d’Intervention | Worked</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/demande_intervention.css' %}">
+</head>
+<body>
+    {% include 'home.html' %}
+    <main class="main-content">
+        <section id="demande-intervention">
+            <h1>Demande d’Intervention</h1>
+            <form id="demande-form" action="{% url 'creer_intervention' %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="titre">Titre</label>
+                    <input type="text" id="titre" name="titre" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="service">Type de service</label>
+                    <select id="service" name="service" required>
+                        <option value="">Sélectionner un service</option>
+                        {% for service in services %}
+                            <option value="{{ service.id }}">{{ service.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="technicien">Technicien (optionnel)</label>
+                    <select id="technicien" name="technicien">
+                        <option value="">Sélectionner un technicien</option>
+                        {% for technicien in techniciens %}
+                            <option value="{{ technicien.id }}">{{ technicien.prenom }} {{ technicien.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Envoyer la demande</button>
+            </form>
+            <div id="confirmation-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <p>Demande envoyée avec succès !</p>
+                    <button class="btn-close">Fermer</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="{% static 'js/demande_intervention.js' %}"></script>
+</body>
+</html>
